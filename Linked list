@@ -1,0 +1,63 @@
+  LINKED LIST TRAVERSAL : 
+- PSEUDECODE : ALGORITMA LinkedListTraversal
+DEKLARASI
+    Node:
+        data
+        next
+
+    head : pointer
+
+DESKRIPSI
+    jika head = NULL maka
+        tampilkan "Linked list kosong"
+    jika tidak maka
+        current ← head
+
+        selama current ≠ NULL lakukan
+            tampilkan current.data
+            current ← current.next
+        selesai selama
+SELESAI
+
+
+- KODE PROGRAM : 
+  	class Node:
+    def __init__(self, data):
+        self.data = data
+        self.next = None
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    # Menambah data di akhir (biar bisa dites traversal)
+    def tambah(self, data):
+        node_baru = Node(data)
+
+        if self.head is None:
+            self.head = node_baru
+        else:
+            current = self.head
+            while current.next:
+                current = current.next
+            current.next = node_baru
+
+    
+    def tampilkan(self):
+        if self.head is None:
+            print("Linked list kosong")
+        else:
+            current = self.head
+            while current:
+                print(current.data)
+                current = current.next
+
+ll = LinkedList()
+
+ll.tambah("Mahasiswa 1")
+ll.tambah("Mahasiswa 2")
+ll.tambah("Mahasiswa 3")
+
+print("=== HASIL TRAVERSAL ===")
+ll.tampilkan()
